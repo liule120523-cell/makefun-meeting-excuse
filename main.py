@@ -63,6 +63,8 @@ def validate(entry: str) -> str:
         raise ValueError("entry must open with the calendar's lie")
     if f"at {MEETING_HOUR}," not in entry:
         raise ValueError("entry must name the meeting hour")
+    if entry.count("'free'") != 1:
+        raise ValueError("the calendar lies exactly once")
     # The three witnesses in rising order, ending on the number:
     # fourteen ignored messages is the punchline, so it lands
     # last with nothing after it to explain the joke away.
